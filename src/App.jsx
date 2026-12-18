@@ -40,11 +40,11 @@ function speak(value) {
   window.speechSynthesis.speak(utterance);
 }
 
-function ArtDrawing({ type }) {
+function ArtDrawing({ type, svgRef }) {
   const common = { fill: "none", stroke: "#25283a", strokeWidth: 12, strokeLinecap: "round", strokeLinejoin: "round" };
   const face = { fill: "none", stroke: "#25283a", strokeWidth: 10, strokeLinecap: "round" };
   return (
-    <svg ref={undefined} className="line-art" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg" aria-label="Desenho para colorir">
+    <svg ref={svgRef} className="line-art" viewBox="0 0 1000 1414" xmlns="http://www.w3.org/2000/svg" aria-label="Desenho para colorir">
       <g {...common}>
         {type === "yellow" && <>
           <rect x="285" y="260" width="430" height="710" rx="205"/>
@@ -436,7 +436,7 @@ export default function App() {
           <div className="canvas-stage">
             <div className="paper-wrap" ref={paperRef} style={{ transform: "scale(" + zoom + ")" }} onPointerLeave={() => setCursor((v) => ({ ...v, visible: false }))}>
               <div className="paper">
-                {art && <div className="art-layer" ref={artRef}><ArtDrawing type={art}/></div>}
+                {art && <div className="art-layer" ref={artRef}><ArtDrawing type={art} svgRef={artRef}/></div>}
                 <canvas ref={fillRef} className="drawing-layer fill-layer" />
                 <canvas
                   ref={paintRef}
